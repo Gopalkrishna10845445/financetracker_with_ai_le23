@@ -1,0 +1,15 @@
+INFO:     127.0.0.1:30060 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30061 - "GET /api/summary HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30062 - "GET /api/transactions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30063 - "GET /api/budgets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30064 - "POST /api/transactions HTTP/1.1" 201 Created
+INFO:     127.0.0.1:30065 - "PUT /api/transactions/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:30066 - "DELETE /api/transactions/10 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19030 - "GET /static/css/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:19031 - "GET /static/js/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44183 - "GET / HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44183 - "GET /static/css/styles.css HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8921 - "GET /static/js/app.js HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44183 - "GET /api/transactions?user_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8921 - "GET /api/summary?user_id=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:8921 - "GET /favicon.ico HTTP/1.1" 404 Not Found

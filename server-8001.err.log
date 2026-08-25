@@ -1,0 +1,6 @@
+WARNING:finance_tracker.database:Could not connect to MySQL server ((pymysql.err.OperationalError) (1045, "Access denied for user 'root'@'localhost' (using password: YES)")
+(Background on this error at: https://sqlalche.me/e/20/e3q8)). Falling back to local SQLite database.
+INFO:     Started server process [16644]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://127.0.0.1:8001 (Press CTRL+C to quit)

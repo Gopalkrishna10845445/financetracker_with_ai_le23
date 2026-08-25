@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finora — Personal Finance Tracker</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="stylesheet" href="/static/css/styles.css">
+</head>
+<body>
+    <div class="shell">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <a class="brand" href="#">
+                <span class="brand-mark"><i class="fa-solid fa-chart-line"></i></span>
+                <span>finora</span>
+            </a>
+            <nav class="nav-links">
+                <a class="active" href="#overview"><i class="fa-solid fa-grid-2"></i><span>Overview</span></a>
+                <a href="#transactions"><i class="fa-solid fa-arrow-right-arrow-left"></i><span>Transactions</span></a>
+                <a href="#budgets"><i class="fa-solid fa-bullseye"></i><span>Budgets</span></a>
+                <a href="#insights"><i class="fa-solid fa-chart-pie"></i><span>Insights</span></a>
+            </nav>
+            <div class="sidebar-bottom">
+                <a href="#" id="openHelpBtn"><i class="fa-regular fa-circle-question"></i><span>Help center</span></a>
+                <a href="#" id="openSettingsBtn"><i class="fa-solid fa-gear"></i><span>Settings</span></a>
+            </div>
+            <div class="profile-card" id="profileCardBtn" title="Click to view profile & options">
+                <div class="avatar" id="avatarInitials">AM</div>
+                <div class="profile-info">
+                    <strong id="userName">Alex Morgan</strong>
+                    <span id="userRoleSub">Personal account</span>
+                </div>
+                <i class="fa-solid fa-ellipsis-vertical profile-menu-icon"></i>
+            </div>
+        </aside>
+
+        <!-- Main Dashboard Area -->
+        <main class="content" id="overview">
+            <header class="topbar">
+                <div>
+                    <p class="eyebrow" id="currentDateStr">MONDAY, AUGUST 25</p>
+                    <h1>Welcome back, <span id="greetingName">Alex</span> <span>✦</span></h1>
+                </div>
+                <div class="top-actions">
+                    <div class="status-badge" id="dbStatus">
+                        <span class="status-dot online"></span>
+                        <span id="dbStatusText">Live</span>
+                    </div>
+                    <button class="icon-button" id="headerSettingsBtn" aria-label="Settings" title="Quick Settings">
+                        <i class="fa-solid fa-gear"></i>
+                    </button>
+                    <button class="btn btn-primary" id="openAddTxModalBtn">
+                        <i class="fa-solid fa-plus"></i> Add transaction
+                    </button>
+                </div>
+            </header>
+
+            <!-- Hero Section -->
+            <section class="hero-card">
+                <div class="hero-copy">
+                    <p class="eyebrow">TOTAL BALANCE</p>
+                    <div class="balance-row">
+                        <h2 id="netBalance">$0.00</h2>
+                        <span class="badge badge-success" id="balanceHealth">
+                            <i class="fa-solid fa-arrow-trend-up"></i> Positive surplus
+                        </span>
+                    </div>
+                    <p>Everything you have, minus what you owe.</p>
+                </div>
+                <div class="hero-orb">
+                    <span></span>
+                    <i class="fa-solid fa-wallet"></i>
+                </div>
+            </section>
+
+            <!-- Stat Cards Grid -->
+            <section class="stat-grid">
+                <article class="stat-card income">
+                    <div class="stat-icon"><i class="fa-solid fa-arrow-down"></i></div>
+                    <p>Total income</p>
+                    <h2 class="income-color" id="totalIncome">$0.00</h2>
+                    <span><i class="fa-solid fa-arrow-trend-up"></i> Money in</span>
+                </article>
+
+                <article class="stat-card expense">
+                    <div class="stat-icon"><i class="fa-solid fa-arrow-up"></i></div>
+                    <p>Total expenses</p>
+                    <h2 class="expense-color" id="totalExpenses">$0.00</h2>
+                    <span><i class="fa-solid fa-receipt"></i> Money out</span>
+                </article>
+
+                <article class="stat-card budget">
+                    <div class="stat-icon"><i class="fa-solid fa-bullseye"></i></div>
+                    <p>Active budgets</p>
+                    <h2 id="budgetCount">0 configured</h2>
+                    <button class="text-button" id="openBudgetModalBtn">
+                        Manage budgets <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </article>
+            </section>
+
+            <!-- Smart AI Financial Advisor Section -->
+            <section class="panel ai-advisor-panel" style="margin-bottom: 18px; background: linear-gradient(135deg, #ffffff 0%, #f0fdf4 100%); border: 1px solid #bbf7d0;">
+                <div class="panel-title">
+                    <div>
+                        <p class="eyebrow" style="color: #15803d;"><i class="fa-solid fa-wand-magic-sparkles"></i> AI FINANCIAL ADVISOR</p>
+                        <h3>Smart Budget &amp; Spending Insights</h3>
+                    </div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                        <span class="chip" id="aiHealthScore" style="background: #dcfce7; color: #15803d; border-color: #86efac; font-weight: 800;">Health Score: 100/100</span>
+                        <span class="badge badge-success" id="aiStatusLevel">Optimal</span>
+                    </div>
+                </div>
+                <div id="aiRecommendationsList" style="margin-top: 14px; display: grid; gap: 8px;">
+                    <div style="font-size: 13px; color: #374151;">Analyzing financial data...</div>
+                </div>
+            </section>
+
+            <!-- Analytics & Charts Grid -->
+            <section class="analytics-grid" id="insights">
+                <article class="panel chart-panel">
+                    <div class="panel-title">
+                        <div>
+                            <p class="eyebrow">ANALYTICS</p>
+                            <h3>Spending by category</h3>
+                        </div>
+                        <span class="chip">All time</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="categoryExpenseChart"></canvas>
+                    </div>
+                </article>
+
+                <article class="panel chart-panel">
+                    <div class="panel-title">
+                        <div>
+                            <p class="eyebrow">CASH FLOW</p>
+                            <h3>Income vs. expenses</h3>
+                        </div>
+                        <span class="chip">All time</span>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="cashFlowChart"></canvas>
+                    </div>
+                </article>
+            </section>
+
+            <!-- Budgets Section -->
+            <section class="panel budgets-panel" id="budgets">
+                <div class="panel-title">
+                    <div>
+                        <p class="eyebrow">STAY ON TRACK</p>
+                        <h3>Budget progress</h3>
+                        <p class="panel-description">Your current monthly limits at a glance.</p>
+                    </div>
+                    <button class="btn btn-secondary" id="manageBudgetBtn">
+                        <i class="fa-solid fa-plus"></i> New budget
+                    </button>
+                </div>
+                <div class="budget-grid" id="budgetGrid">
+                    <div class="empty-state">Loading your budgets…</div>
+                </div>
+            </section>
+
+            <!-- Transactions Section -->
+            <section class="panel transactions-panel" id="transactions">
+                <div class="panel-title transactions-title">
+                    <div>
+                        <p class="eyebrow">ACTIVITY</p>
+                        <h3>Recent transactions</h3>
+                    </div>
+                    <div class="table-actions">
+                        <label class="search-box">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <input type="search" id="searchInput" placeholder="Search transactions">
+                        </label>
+                        <select id="typeFilter" class="form-select">
+                            <option value="">All types</option>
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Transaction</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Notes</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactionTableBody"></tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modal: Add / Edit Transaction -->
+    <div class="modal-overlay" id="txModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 id="txModalTitle"><i class="fa-solid fa-plus-circle"></i> Add transaction</h3>
+                <button class="close-btn" id="closeTxModalBtn">&times;</button>
+            </div>
+            <form id="txForm">
+                <input type="hidden" id="txId">
+                <div class="form-group">
+                    <label for="txTitle">What was it for?</label>
+                    <input type="text" id="txTitle" class="form-control" placeholder="e.g. Grocery store, salary" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="txAmount">Amount (<span class="currency-label">$</span>)</label>
+                        <input type="number" step="0.01" min="0.01" id="txAmount" class="form-control" placeholder="0.00" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="txType">Type</label>
+                        <select id="txType" class="form-control" required>
+                            <option value="expense">Expense</option>
+                            <option value="income">Income</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="txCategory">Category</label>
+                        <select id="txCategory" class="form-control" required>
+                            <option>Food &amp; Dining</option>
+                            <option>Housing &amp; Utilities</option>
+                            <option>Transportation</option>
+                            <option>Entertainment</option>
+                            <option>Shopping</option>
+                            <option>Salary</option>
+                            <option>Freelance</option>
+                            <option>Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="txDate">Date</label>
+                        <input type="date" id="txDate" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="txNotes">Notes <em>optional</em></label>
+                    <textarea id="txNotes" class="form-control" rows="2" placeholder="Add a detail…"></textarea>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelTxModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save transaction</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Set / Edit Budget -->
+    <div class="modal-overlay" id="budgetModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-bullseye"></i> Set budget limit</h3>
+                <button class="close-btn" id="closeBudgetModalBtn">&times;</button>
+            </div>
+            <form id="budgetForm">
+                <div class="form-group">
+                    <label for="budgetCategory">Category</label>
+                    <select id="budgetCategory" class="form-control" required>
+                        <option>Food &amp; Dining</option>
+                        <option>Housing &amp; Utilities</option>
+                        <option>Transportation</option>
+                        <option>Entertainment</option>
+                        <option>Shopping</option>
+                        <option>Healthcare</option>
+                        <option>Education</option>
+                        <option>Other</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="budgetLimit">Monthly limit (<span class="currency-label">$</span>)</label>
+                    <input type="number" step="0.01" min="1" id="budgetLimit" class="form-control" placeholder="500.00" required>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelBudgetModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save budget</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: Application Settings -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-gear"></i> Preferences &amp; Settings</h3>
+                <button class="close-btn" id="closeSettingsModalBtn">&times;</button>
+            </div>
+            <form id="settingsForm">
+                <div class="form-group">
+                    <label for="currencySelect">Default Currency</label>
+                    <select id="currencySelect" class="form-control">
+                        <option value="USD">$ USD (US Dollar)</option>
+                        <option value="EUR">€ EUR (Euro)</option>
+                        <option value="GBP">£ GBP (British Pound)</option>
+                        <option value="INR">₹ INR (Indian Rupee)</option>
+                        <option value="JPY">¥ JPY (Japanese Yen)</option>
+                    </select>
+                    <p class="help-text">Controls currency symbol formatting across your metrics and table.</p>
+                </div>
+
+                <div class="form-group">
+                    <label for="accentColorSelect">Theme Accent Style</label>
+                    <select id="accentColorSelect" class="form-control">
+                        <option value="indigo">Finora Classic (Indigo)</option>
+                        <option value="emerald">Emerald Oasis (Green)</option>
+                        <option value="violet">Electric Violet (Purple)</option>
+                        <option value="cyan">Cyber Cyan (Teal)</option>
+                    </select>
+                </div>
+
+                <hr class="divider">
+
+                <div class="form-group">
+                    <label>Data Management</label>
+                    <div class="settings-action-row" style="flex-wrap: wrap; gap: 8px;">
+                        <button type="button" class="btn btn-secondary btn-sm" id="exportCsvBtn">
+                            <i class="fa-solid fa-file-csv"></i> Export CSV
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-sm" id="exportJsonBtn">
+                            <i class="fa-solid fa-file-code"></i> Export JSON
+                        </button>
+                        <button type="button" class="btn btn-danger btn-sm" id="resetDbBtn" onclick="handleResetDatabase(event)" style="margin-left: auto; background: #fae5e2; color: #c84f47; border: 1px solid #f3c2bd;">
+                            <i class="fa-solid fa-trash-can"></i> Clear All Data
+                        </button>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-outline" id="cancelSettingsModalBtn">Close</button>
+                    <button type="submit" class="btn btn-primary">Save Settings</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal: User Profile & Account -->
+    <div class="modal-overlay" id="profileModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user"></i> User Account Profile</h3>
+                <button class="close-btn" id="closeProfileModalBtn">&times;</button>
+            </div>
+
+            <div class="profile-modal-body">
+                <div class="profile-header-card">
+                    <div class="avatar avatar-lg" id="profileModalAvatar">AM</div>
+                    <div>
+                        <h4 id="profileModalName">Alex Morgan</h4>
+                        <p id="profileModalEmail">demo@financetracker.com</p>
+                        <span class="badge badge-success">Account Active</span>
+                    </div>
+                </div>
+
+                <div class="profile-stats-row">
+                    <div class="profile-stat-box">
+                        <span class="stat-label">Total Logs</span>
+                        <strong id="profileTxCount">0</strong>
+                    </div>
+                    <div class="profile-stat-box">
+                        <span class="stat-label">Member Since</span>
+                        <strong>Aug 2026</strong>
+                    </div>
+                </div>
+
+                <form id="profileForm">
+                    <div class="form-group">
+                        <label for="profileNameInput">Full Name</label>
+                        <input type="text" id="profileNameInput" class="form-control" value="Alex Morgan" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="profileEmailInput">Email Address</label>
+                        <input type="email" id="profileEmailInput" class="form-control" value="demo@financetracker.com" required>
+                    </div>
+
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-outline" id="cancelProfileModalBtn">Cancel</button>
+                        <button type="submit" class="btn btn-primary">Update Profile</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="/static/js/app.js?v=3"></script>
+</body>
+</html>
