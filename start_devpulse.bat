@@ -8,7 +8,7 @@ echo.
 echo Starting DevPulse AI Server on http://localhost:3005...
 echo.
 
-cd /d "C:\Users\gopal\.gemini\antigravity-ide\scratch\devpulse-ai"
+cd /d "C:\Users\gopal\Downloads\devpulse-ai"
 
 timeout /t 2 /nobreak >nul
 start http://localhost:3005
